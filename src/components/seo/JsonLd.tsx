@@ -19,8 +19,8 @@ export function OrganizationJsonLd() {
     url: SITE_CONFIG.url,
     email: SITE_CONFIG.email,
     description: SITE_CONFIG.seo.description,
+    telephone: SITE_CONFIG.phone.link,
     areaServed: [
-      { '@type': 'City', name: 'Plainfield', containedIn: 'Illinois' },
       { '@type': 'City', name: 'Homer Glen', containedIn: 'Illinois' },
     ],
     // No streetAddress — exact address not yet verified by business owner.

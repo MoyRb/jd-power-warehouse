@@ -38,7 +38,7 @@ export async function generateMetadata(
   const title = product.name
   const description = product.description
     ? `${product.description.slice(0, 155)}…`
-    : `Buy ${product.name} at JD Power Warehouse — up to 70% off retail in Plainfield, IL. Request a quote today.`
+    : `Buy ${product.name} at JD Power Warehouse — up to 70% off retail in Homer Glen, IL. Request a quote today.`
 
   const canonicalPath = `/shop/${id}`
   const canonicalUrl  = `${SITE_CONFIG.url}${canonicalPath}`

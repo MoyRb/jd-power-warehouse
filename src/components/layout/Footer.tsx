@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, MapPin, Clock } from 'lucide-react';
+import { Mail, MapPin, Clock, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const quickLinks = [
@@ -92,6 +92,10 @@ export default function Footer({ compact = false }: FooterProps) {
           <div>
             <h3 className="text-[#f6f4ee] font-semibold text-sm mb-4 uppercase tracking-wider">Store Info</h3>
             <ul className="space-y-2.5">
+              <li className="flex items-center gap-2 text-[#8c8c8c] text-sm">
+                <Phone className="w-4 h-4 text-[#f3c41b] shrink-0" />
+                <a href={`tel:${SITE_CONFIG.phone.link}`} className="hover:text-[#f6f4ee] transition-colors">{SITE_CONFIG.phone.display}</a>
+              </li>
               <li className="flex items-center gap-2 text-[#8c8c8c] text-sm">
                 <Mail className="w-4 h-4 text-[#f3c41b] shrink-0" />
                 <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-[#f6f4ee] transition-colors">{SITE_CONFIG.email}</a>

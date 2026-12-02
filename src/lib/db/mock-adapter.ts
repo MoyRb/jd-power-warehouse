@@ -161,11 +161,11 @@ export class MockAdapter implements DataAdapter {
     const defaults: Record<string, unknown> = {
       store_name: 'JD Power Warehouse',
       announcement_bar_text:
-        'FREE LOCAL PICKUP — Plainfield & Homer Glen, IL — Open Daily 6AM-10PM — WhatsApp: (815) 555-0123',
-      contact_phone: '+1 (815) 555-0123',
-      contact_email: 'info@jdpowerwarehouse.com',
+        'FREE LOCAL PICKUP — Homer Glen, IL — Open Daily 6AM-10PM — Call: +1 (708) 517-5535',
+      contact_phone: '+1 (708) 517-5535',
+      contact_email: 'contact@jd-power-warehouse.com',
       business_hours: 'Daily 6am–10pm',
-      whatsapp_number: '18155550123',
+      whatsapp_number: '',
     }
     for (const [k, v] of Object.entries(defaults)) {
       this.settings.set(k, v)

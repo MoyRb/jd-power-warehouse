@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer';
 export const metadata: Metadata = {
   title: 'Customer Testimonials',
   description:
-    'Read what our customers have to say about the quality, prices, and service at JD Power Warehouse in Plainfield, IL.',
+    'Read what our customers have to say about the quality, prices, and service at JD Power Warehouse in Homer Glen, IL.',
   alternates: { canonical: '/testimonials' },
 };
 
@@ -31,7 +31,7 @@ export default function TestimonialsPage() {
         <div className="max-w-2xl mx-auto px-4">
           <h1 className="text-3xl lg:text-5xl font-black text-[#0f0f0f] mb-4">Testimonials</h1>
           <p className="text-[#0f0f0f]/70 text-base">
-            Hear from our local customers in Plainfield and the surrounding areas about their experience shopping with us.
+            Hear from our local customers in Homer Glen and the surrounding areas about their experience shopping with us.
           </p>
         </div>
       </section>

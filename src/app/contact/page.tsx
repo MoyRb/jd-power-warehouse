@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Mail, MapPin, Clock } from 'lucide-react';
+import { Mail, MapPin, Clock, Phone } from 'lucide-react';
 import ContactForm from '@/components/contact/ContactForm';
 import BusinessLocationMap from '@/components/contact/BusinessLocationMap';
 import Footer from '@/components/layout/Footer';
@@ -14,6 +14,12 @@ export const metadata: Metadata = {
 };
 
 const infoCards = [
+  {
+    icon: Phone,
+    title: 'Call Us',
+    lines: [SITE_CONFIG.phone.display],
+    href: `tel:${SITE_CONFIG.phone.link}`,
+  },
   {
     icon: Mail,
     title: 'Email Us',
@@ -50,7 +56,7 @@ export default function ContactPage() {
       {/* Info cards */}
       <section className="py-12 bg-[#0a0a0a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {infoCards.map((card) => {
               const content = (
                 <div className="flex flex-col items-center text-center p-5 bg-[#141414] border border-[#2e2e2e] rounded-xl h-full hover:border-[#f3c41b]/30 transition-colors">

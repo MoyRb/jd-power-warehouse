@@ -10,7 +10,7 @@ export const instant = false;
 export const metadata: Metadata = {
   title: 'Shop Liquidation Inventory',
   description:
-    'Browse tools, lawn equipment, grills, and outdoor patio sets up to 70% off retail prices. Local pickup in Plainfield & Homer Glen, IL. New overstock added weekly.',
+    'Browse tools, lawn equipment, grills, and outdoor patio sets up to 70% off retail prices. Local pickup in Homer Glen, IL. New overstock added weekly.',
   alternates: { canonical: '/shop' },
   openGraph: { title: 'Shop Liquidation Inventory — JD Power Warehouse', url: '/shop' },
 };

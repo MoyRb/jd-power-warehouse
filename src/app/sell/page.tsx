@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer';
 export const metadata: Metadata = {
   title: 'Sell Your Overstock & Tools',
   description:
-    'Got overstock, tools, or outdoor equipment? Sell your home improvement items directly to JD Power Warehouse in Plainfield, IL.',
+    'Got overstock, tools, or outdoor equipment? Sell your home improvement items directly to JD Power Warehouse in Homer Glen, IL.',
   alternates: { canonical: '/sell' },
 };
 

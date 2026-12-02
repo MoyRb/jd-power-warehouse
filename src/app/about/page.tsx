@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about JD Power Warehouse in Plainfield, IL. Family-owned liquidation warehouse bridging the gap between major retailers and the community with affordable home improvement products.',
+    'Learn about JD Power Warehouse in Homer Glen, IL. Family-owned liquidation warehouse bridging the gap between major retailers and the community with affordable home improvement products.',
   alternates: { canonical: '/about' },
   openGraph: { title: 'About Us — JD Power Warehouse', url: '/about' },
 };
@@ -44,7 +44,7 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl lg:text-3xl font-black text-[#f3c41b] mb-4 leading-tight">Community First</h2>
               <p className="text-[#8c8c8c] leading-relaxed">
-                Located in Plainfield, Illinois, we are proud to serve our local community and help our neighbors build their dream homes affordably.
+                Located in Homer Glen, Illinois, we are proud to serve our local community and help our neighbors build their dream homes affordably.
               </p>
             </div>
 
@@ -90,7 +90,7 @@ export default function AboutPage() {
               { value: '70%', label: 'Off Retail Prices' },
               { value: '6am', label: 'Daily Opening Time' },
               { value: '100+', label: 'Products In-Stock' },
-              { value: 'IL',  label: 'Plainfield & Homer Glen' },
+              { value: 'IL',  label: 'Homer Glen, Illinois' },
             ].map((stat) => (
               <div key={stat.label} className="bg-[#141414] border border-[#2e2e2e] rounded-xl p-5">
                 <p className="text-[#f3c41b] font-black text-3xl mb-1">{stat.value}</p>

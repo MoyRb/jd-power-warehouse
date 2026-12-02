@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'Shipping & Pickup Policy — JD Power Warehouse',
-  description: 'Learn about local pickup options and delivery availability for JD Power Warehouse products in Plainfield, IL.',
+  description: 'Learn about local pickup options and delivery availability for JD Power Warehouse products in Homer Glen, IL.',
 };
 
 export default function ShippingPolicyPage() {
@@ -16,7 +16,7 @@ export default function ShippingPolicyPage() {
         <div className="space-y-8 text-[#8c8c8c] text-sm leading-relaxed">
           <section>
             <h2 className="text-[#f6f4ee] font-bold text-lg mb-3">Local Pickup</h2>
-            <p>JD Power Warehouse primarily operates as a local pickup store. Customers are welcome to visit us daily from 6am to 10pm at our location in Plainfield &amp; Homer Glen, IL.</p>
+            <p>JD Power Warehouse primarily operates as a local pickup store. Customers are welcome to visit us daily from 6am to 10pm at our location in Homer Glen, IL.</p>
           </section>
 
           <section>

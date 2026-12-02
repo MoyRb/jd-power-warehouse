@@ -13,7 +13,7 @@ const whyItems = [
   { icon: DollarSign, title: 'Unbeatable Prices',    desc: 'We source overstock and returns directly from major retailers and pass the savings on to you — up to 70% off retail.' },
   { icon: CheckCircle, title: 'Quality Tested',      desc: "Every item is inspected before hitting our floor. If it's on our shelves, it's worth buying." },
   { icon: ShoppingCart, title: 'Community First', desc: 'We bridge the gap between major retailers and the community with affordable home improvement products.' },
-  { icon: MapPin, title: 'Local Pickup',             desc: "Located in Plainfield, IL, we're open daily 6am–10pm. Reserve via WhatsApp and pick up same day." },
+  { icon: MapPin, title: 'Local Pickup',             desc: "Located in Homer Glen, IL, we're open daily 6am–10pm. Call or email to check availability and pick up same day." },
 ];
 
 export default function HomePage() {
@@ -45,7 +45,7 @@ export default function HomePage() {
             {/* Text */}
             <div>
               <span className="inline-block text-[#f3c41b] text-sm font-semibold tracking-widest uppercase mb-4 bg-[#f3c41b]/10 px-3 py-1 rounded-full border border-[#f3c41b]/20">
-                Plainfield &amp; Homer Glen, IL
+                Homer Glen, IL
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.05] mb-6">
                 Quality Home<br />
@@ -53,7 +53,7 @@ export default function HomePage() {
                 for Less
               </h1>
               <p className="text-[#8c8c8c] text-base lg:text-lg leading-relaxed mb-8 max-w-lg">
-                Discounted tools, hardware, landscaping, and outdoor furniture from Plainfield, IL. Up to 70% off retail every day.
+                Discounted tools, hardware, landscaping, and outdoor furniture in Homer Glen, IL. Up to 70% off retail every day.
               </p>
               <Link
                 href="/shop"
@@ -116,7 +116,7 @@ export default function HomePage() {
               <div className="absolute inset-0 flex items-end p-6">
                 <div className="bg-[#141414]/90 backdrop-blur rounded-lg px-4 py-3 border border-[#f3c41b]/20">
                   <p className="text-[#f3c41b] font-bold text-sm">New Inventory Added Weekly</p>
-                  <p className="text-[#8c8c8c] text-xs mt-0.5">Plainfield &amp; Homer Glen, IL</p>
+                  <p className="text-[#8c8c8c] text-xs mt-0.5">Homer Glen, IL</p>
                 </div>
               </div>
             </div>
