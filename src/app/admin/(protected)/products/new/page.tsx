@@ -1,7 +1,6 @@
 import { requireAdmin } from '@/lib/auth/server'
 import { db } from '@/lib/db'
-import ProductForm from '@/components/admin/ProductForm'
-import { createProductAction } from '@/app/admin/_actions/products'
+import NewProductForm from '@/components/admin/NewProductForm'
 
 export const instant = false
 
@@ -18,7 +17,7 @@ export default async function NewProductPage() {
           {' / New'}
         </p>
       </div>
-      <ProductForm categories={categories} action={createProductAction} />
+      <NewProductForm categories={categories} />
     </div>
   )
 }
