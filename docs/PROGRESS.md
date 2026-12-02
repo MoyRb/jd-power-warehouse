@@ -1,6 +1,42 @@
 # Development Progress
 
 ## Phase
+8 — Hotfix Entrega (2026-12-02): Homer Glen location, real phone number, images on product creation.
+
+### Hotfix Entrega — 2026-12-02 (commits a36aea1, 1a991ef)
+
+**T1 — Ubicación Homer Glen:**
+- `site-config.ts`: city/display/mapsQuery → Homer Glen, IL; SEO title+description actualizados
+- `JsonLd.tsx`: areaServed → Homer Glen; telephone field añadido
+- Todas las páginas públicas actualizadas: homepage, about, shop, sell, testimonials, shipping-policy, shop/[id]
+- BusinessLocationMap y Footer leen de SITE_CONFIG (auto-actualizados)
+- Mapa y botón Get Directions apuntan a Homer Glen, IL
+
+**T2 — Teléfono real +1 (708) 517-5535:**
+- `site-config.ts`: `phone.display` y `phone.link` centralizados
+- Contact: tarjeta "Call Us" con `tel:+17085175535`; grilla 4 columnas
+- Footer: fila Phone con enlace clicable
+- JSON-LD: campo `telephone` añadido
+- mock-adapter: eliminado (815) 555-0123 ficticio
+- WhatsApp NO habilitado — pendiente confirmación del cliente
+
+**T3 — Imágenes al crear productos:**
+- `NewProductForm.tsx`: formulario completo con cola de imágenes local (pre-upload)
+- Validación client-side: JPEG/PNG/WebP, 5 MB máx, 10 imágenes máx
+- Selección de imagen principal (botón ★)
+- Un solo botón "Create Product & Upload N Images"
+- Flujo: crear producto → subir imágenes secuencialmente con barra de progreso
+- Pantalla de resultados con estado por imagen (✓ Done / error)
+- Botón Retry para fallos sin duplicar el producto
+- ProductForm y ImageUploader (edit page) no modificados
+
+**Verificaciones:**
+- TypeScript: 0 errores
+- ESLint: 0 errores, 0 warnings
+- Vitest: 147/147 pass (8 skipped)
+- Build: 34 rutas, compilación exitosa
+
+## Phase
 4 — Corte 2 complete. Admin panel + backend fully implemented with MockAdapter. Ready for Supabase connection.
 
 ## Completed
