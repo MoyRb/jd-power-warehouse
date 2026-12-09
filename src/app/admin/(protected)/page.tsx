@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/auth/server'
 import { db } from '@/lib/db'
@@ -9,6 +10,11 @@ import { Sparkline } from '@/components/admin/Sparkline'
 export const instant = false
 
 export default async function AdminDashboardPage() {
+  // With cacheComponents: true each RSC is a separate cache unit.
+  // connection() marks this component as request-time only so the prerender
+  // analysis does not flag MockAdapter's internal new Date() calls
+  // (getInquiryStats / getQuoteStats trend builders).
+  await connection()
   await requireAdmin()
 
   const rawThreshold = await db.getSetting('low_stock_threshold')
