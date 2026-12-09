@@ -23,12 +23,12 @@ export default function CartSuccessClient({ order, sessionId }: Props) {
 
   // Clear cart only when order is confirmed paid. For pending/unknown states,
   // we keep the cart so the buyer can retry if payment ultimately fails.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // clearCart is stable (useCallback with empty deps in CartContext).
   useEffect(() => {
     if (order?.status === 'paid') {
       clearCart()
     }
-  }, [order?.status])
+  }, [order?.status, clearCart])
 
   if (order?.status === 'paid') {
     return <PaidState order={order} />
