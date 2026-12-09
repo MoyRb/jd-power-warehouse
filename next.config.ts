@@ -22,11 +22,11 @@ const securityHeaders = [
         ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
         : "script-src 'self' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://*.supabase.co https://maps.googleapis.com https://maps.gstatic.com",
+      "img-src 'self' data: blob: https://*.supabase.co https://maps.googleapis.com https://maps.gstatic.com https://*.stripe.com",
       "font-src 'self'",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
-      // Google Maps embed iframe (contact page)
-      "frame-src https://www.google.com https://maps.google.com",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com",
+      // Google Maps embed iframe (contact page) + Stripe Checkout iframe
+      "frame-src https://www.google.com https://maps.google.com https://*.stripe.com",
       "frame-ancestors 'none'",
     ].join('; '),
   },

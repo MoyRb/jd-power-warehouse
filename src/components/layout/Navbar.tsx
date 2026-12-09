@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import NavCartIcon from './NavCartIcon';
 
 const navLinks = [
   { label: 'Home',          href: '/'            },
@@ -66,8 +67,9 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA + mobile toggle */}
+          {/* CTA + cart + mobile toggle */}
           <div className="flex items-center gap-3">
+            <NavCartIcon />
             <Link
               href="/shop"
               className="hidden sm:inline-flex items-center gap-2 bg-[#f3c41b] text-[#0f0f0f] font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-[#e8b818] transition-colors"

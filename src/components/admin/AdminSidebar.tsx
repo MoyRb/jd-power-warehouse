@@ -14,6 +14,7 @@ import {
   LogOut,
   Menu,
   X,
+  ShoppingBag,
 } from 'lucide-react'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -24,6 +25,7 @@ const navLinks = [
   { href: '/admin/products',   label: 'Products',   icon: Package         },
   { href: '/admin/categories', label: 'Categories', icon: Tag             },
   { href: '/admin/inventory',  label: 'Inventory',  icon: Warehouse       },
+  { href: '/admin/orders',     label: 'Orders',     icon: ShoppingBag     },
   { href: '/admin/inquiries',  label: 'Inquiries',  icon: MessageSquare   },
   { href: '/admin/quotes',     label: 'Quotes',     icon: FileText        },
   { href: '/admin/customers',  label: 'Customers',  icon: Building2       },

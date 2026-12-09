@@ -4,10 +4,11 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, ShoppingCart, SlidersHorizontal } from 'lucide-react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 import type { Product, Category } from '@/lib/db/types';
 import { formatPrice } from '@/lib/utils';
 import { getProductImageSrc } from '@/lib/product-image';
+import AddToCartButton from './AddToCartButton';
 
 interface ShopClientProps {
   products: Product[]
@@ -72,7 +73,6 @@ export default function ShopClient({ products, categories }: ShopClientProps) {
   const [search, setSearch]     = useState('');
   const [category, setCategory] = useState<string>(initialCategory);
   const [sort, setSort]         = useState('name-asc');
-  const [cartCount, setCartCount] = useState(0);
 
   const filterCategories = [ALL_CATEGORIES, ...categories.map((c) => c.name)];
 
@@ -102,11 +102,6 @@ export default function ShopClient({ products, categories }: ShopClientProps) {
     return result;
   }, [search, category, sort, products]);
 
-  function addToCart() {
-    setCartCount((n) => n + 1);
-    // Demo: real cart integration goes here
-  }
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Header row */}
@@ -115,19 +110,6 @@ export default function ShopClient({ products, categories }: ShopClientProps) {
           <h1 className="text-3xl lg:text-4xl font-black text-[#f3c41b]">Our Inventory</h1>
           <p className="text-[#8c8c8c] text-sm mt-1">{filtered.length} item{filtered.length !== 1 ? 's' : ''} available</p>
         </div>
-        <button
-          type="button"
-          className="flex items-center gap-2 bg-[#141414] border border-[#2e2e2e] text-[#f6f4ee] text-sm font-medium px-4 py-2.5 rounded-xl hover:border-[#f3c41b]/40 transition-colors relative"
-          aria-label={`Shopping cart, ${cartCount} items`}
-        >
-          <ShoppingCart className="w-4 h-4" />
-          <span>Shopping Cart</span>
-          {cartCount > 0 && (
-            <span className="absolute -top-2 -right-2 bg-[#f3c41b] text-[#0f0f0f] text-xs font-black w-5 h-5 rounded-full flex items-center justify-center">
-              {cartCount}
-            </span>
-          )}
-        </button>
       </div>
 
       {/* Filters */}
@@ -223,14 +205,13 @@ export default function ShopClient({ products, categories }: ShopClientProps) {
                   <p className="text-[#8c8c8c] text-xs leading-relaxed line-clamp-2 flex-1">
                     {product.description}
                   </p>
-                  <button
-                    type="button"
-                    onClick={(e) => { e.preventDefault(); addToCart(); }}
-                    className="mt-2 w-full bg-[#f3c41b] text-[#0f0f0f] font-bold text-xs py-2.5 rounded-lg hover:bg-[#e8b818] transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span>+</span>
-                    <span>Add to Cart</span>
-                  </button>
+                  <div className="mt-2" onClick={(e) => e.preventDefault()}>
+                    <AddToCartButton
+                      productId={product.id}
+                      available={product.status === 'published' && (product.quantity === undefined || product.quantity > 0)}
+                      variant="compact"
+                    />
+                  </div>
                 </div>
               </Link>
             );

@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { CartProvider } from '@/contexts/CartContext';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -71,13 +72,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WebSiteJsonLd />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
-        <AnnouncementBar />
-        <SubHeader />
-        <Navbar />
-        <main className="flex-1 flex flex-col">
-          {children}
-        </main>
-        <FloatingWhatsApp />
+        <CartProvider>
+          <AnnouncementBar />
+          <SubHeader />
+          <Navbar />
+          <main className="flex-1 flex flex-col">
+            {children}
+          </main>
+          <FloatingWhatsApp />
+        </CartProvider>
       </body>
     </html>
   );

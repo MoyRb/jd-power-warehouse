@@ -8,6 +8,7 @@ import { getProductImageSrc } from '@/lib/product-image'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { JsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import ProductGallery from '@/components/shop/ProductGallery'
+import AddToCartButton from '@/components/shop/AddToCartButton'
 
 export const instant = false
 
@@ -208,23 +209,22 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
           {/* CTA */}
           <div className="space-y-3 pt-2">
-            <a
-              href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Inquiry: ${product.name}`)}`}
+            <AddToCartButton
+              productId={product.id}
+              available={product.status === 'published' && (product.quantity === undefined || product.quantity > 0)}
+              variant="full"
+            />
+            <Link
+              href="/cart"
               className="flex items-center justify-center gap-2 w-full bg-[#141414] border border-[#f3c41b]/40 text-[#f3c41b] font-bold py-3.5 rounded-xl hover:bg-[#1a1200] transition-colors"
             >
-              <span>Inquire About This Item</span>
-            </a>
-            <Link
-              href={`/quote?product_id=${product.id}`}
-              className="flex items-center justify-center gap-2 w-full bg-[#f3c41b] text-[#0a0a0a] font-bold py-3.5 rounded-xl hover:bg-[#e6b800] transition-colors"
-            >
-              Request a Quote
+              View Cart &amp; Checkout
             </Link>
             <Link
-              href="/contact"
+              href={`/quote?product_id=${product.id}`}
               className="flex items-center justify-center w-full bg-[#141414] border border-[#2e2e2e] text-[#f6f4ee] font-bold py-3.5 rounded-xl hover:border-[#f3c41b]/40 transition-colors"
             >
-              Ask a Question
+              Request a Quote (B2B)
             </Link>
           </div>
 

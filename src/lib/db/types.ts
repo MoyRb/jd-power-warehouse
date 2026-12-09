@@ -1,5 +1,5 @@
 // DB types — JD Power Warehouse
-// Column names match supabase/migrations/001_initial_schema.sql exactly.
+// Column names match supabase/migrations/ exactly.
 
 export type ProductStatus = 'draft' | 'published' | 'archived'
 export type InquiryStatus = 'new' | 'read' | 'replied' | 'archived'
@@ -345,4 +345,72 @@ export interface QuoteStats {
   /** accepted / (sent + accepted + rejected) — null when denominator is 0 */
   conversionRate: number | null
   trend: Array<{ date: string; count: number }>
+}
+
+// ---------------------------------------------------------------------------
+// Orders + Checkout — Corte 7
+// ---------------------------------------------------------------------------
+
+export type OrderStatus =
+  | 'pending_payment'
+  | 'paid'
+  | 'canceled'
+  | 'expired'
+  | 'payment_failed'
+  | 'refunded'
+
+export type PaymentStatus = 'unpaid' | 'paid' | 'no_payment_required'
+
+export interface OrderItem {
+  id: string
+  order_id: string
+  product_id: string | null
+  product_name: string
+  product_sku: string | null
+  unit_price: number   // USD cents
+  quantity: number
+  amount: number       // unit_price * quantity, USD cents
+  created_at: string
+}
+
+export interface Order {
+  id: string
+  stripe_session_id: string
+  stripe_payment_intent: string | null
+  status: OrderStatus
+  payment_status: PaymentStatus
+  amount_total: number  // USD cents
+  currency: string
+  customer_email: string | null
+  customer_name: string | null
+  customer_phone: string | null
+  metadata: Record<string, unknown>
+  created_at: string
+  updated_at: string
+  // Joined
+  items?: OrderItem[]
+}
+
+export interface OrderFilter {
+  status?: OrderStatus
+  page?: number
+  per_page?: number
+}
+
+/** Cart item — stored in localStorage, never trusted for prices */
+export interface CartItem {
+  productId: string
+  quantity: number
+}
+
+/** Server-enriched cart line (product data fetched server-side) */
+export interface CartLine {
+  productId: string
+  productName: string
+  productSku: string | null
+  price: number          // USD, from DB
+  quantity: number
+  imagePath: string | null
+  available: boolean     // product is published and has stock
+  maxQty: number         // current stock (capped at 10)
 }
