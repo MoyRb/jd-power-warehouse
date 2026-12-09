@@ -19,7 +19,8 @@ export const SITE_CONFIG = {
   },
 
   // ── WhatsApp — PENDING: confirm that +17085175535 uses WhatsApp ────────────
-  // whatsapp: '17085175535',  // TODO: enable once confirmed
+  // Using business phone number. Enable FloatingWhatsApp once confirmed.
+  whatsapp: '17085175535',
 
   location: {
     city: 'Homer Glen',
