@@ -1,10 +1,40 @@
 /**
  * Server-side Stripe client. Never import this in client components.
- * Secret key validated to begin with sk_test_ in this sandbox environment.
+ * Accepts standard secret keys (sk_test_ / sk_live_) and restricted keys
+ * (rk_test_ / rk_live_). Public keys (pk_) are always rejected.
  */
 import Stripe from 'stripe'
 
 let _stripe: Stripe | null = null
+
+/**
+ * Validates a Stripe secret key format.
+ * Throws a descriptive error on invalid input — never logs or surfaces the key.
+ *
+ * @param key     - The raw key value from the environment variable.
+ * @param nodeEnv - The current NODE_ENV (injected for testability).
+ */
+export function validateStripeKey(key: string, nodeEnv = process.env.NODE_ENV): void {
+  const isValid =
+    key.startsWith('sk_test_') ||
+    key.startsWith('sk_live_') ||
+    key.startsWith('rk_test_') ||
+    key.startsWith('rk_live_')
+
+  if (!isValid) {
+    // Do NOT include the key value in this message.
+    throw new Error(
+      '[stripe] STRIPE_SECRET_KEY has an invalid format. ' +
+      'Expected sk_test_, sk_live_, rk_test_, or rk_live_. ' +
+      'Public keys (pk_) must never be used server-side.',
+    )
+  }
+
+  const isLiveKey = key.startsWith('sk_live_') || key.startsWith('rk_live_')
+  if (isLiveKey && nodeEnv !== 'production') {
+    throw new Error('[stripe] Live key detected outside production. Use sk_test_ or rk_test_.')
+  }
+}
 
 export function getStripe(): Stripe {
   if (_stripe) return _stripe
@@ -13,12 +43,8 @@ export function getStripe(): Stripe {
   if (!secretKey) {
     throw new Error('[stripe] STRIPE_SECRET_KEY is not configured.')
   }
-  if (!secretKey.startsWith('sk_test_') && !secretKey.startsWith('sk_live_')) {
-    throw new Error('[stripe] STRIPE_SECRET_KEY has an invalid format.')
-  }
-  if (secretKey.startsWith('sk_live_') && process.env.NODE_ENV !== 'production') {
-    throw new Error('[stripe] Live key detected outside production. Use sk_test_.')
-  }
+
+  validateStripeKey(secretKey)
 
   _stripe = new Stripe(secretKey, {
     apiVersion: '2026-11-18.endive',
